@@ -1,8 +1,14 @@
 
-print("Final Project PBO berhasil dijalankan!")
+from database.connection import MySQLDatabase
 
-print("Selamat datang di aplikasi kami.")
 
-print("ishom turu, selamat beristirahat!")
+if __name__ == "__main__":
+    db = MySQLDatabase()
+    koneksi = db.connect()
 
-print("Hallo, saya Ade. saya dari perusahaan cristmas")
+    if koneksi:
+        print("Koneksi database berhasil!")
+
+        koneksi.close()
+    else:
+        print("Koneksi database gagal!")
