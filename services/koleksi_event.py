@@ -86,7 +86,9 @@ class KoleksiEvent:
 
                 daftar_event.append(event)
 
-            return daftar_event
+            self.__items = daftar_event
+
+            return self.__items
 
         except Exception as e:
             raise Exception(f"Gagal mencari event: {e}")
@@ -216,3 +218,45 @@ class KoleksiEvent:
 
         finally:
             koneksi.close()
+
+
+    # Mengambil informasi jumlah peserta dan sisa kuota
+    def ambil_ringkasan_kuota(self):
+        koneksi = self.__database.connect()
+
+        if koneksi is None:
+            raise Exception("Koneksi database gagal!")
+
+        cursor = None
+
+        try:
+            cursor = koneksi.cursor()
+
+            sql = """
+                SELECT
+                    e.id_event,
+                    COUNT(r.id_registrasi)
+                FROM events e
+                LEFT JOIN registrasi r
+                    ON e.id_event = r.id_event
+                    AND r.status = 'terdaftar'
+                GROUP BY e.id_event
+            """
+
+            cursor.execute(sql)
+            hasil = cursor.fetchall()
+
+            ringkasan = {}
+
+            for data in hasil:
+                ringkasan[data[0]] = data[1]
+
+            return ringkasan
+
+        finally:
+            if cursor is not None:
+                cursor.close()
+
+            koneksi.close()
+
+    
