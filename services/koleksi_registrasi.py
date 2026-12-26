@@ -8,34 +8,44 @@ class KoleksiRegistrasi:
 
     # Menambahkan data registrasi
     def tambah_registrasi(self, registrasi):
-        if isinstance(registrasi, Registrasi):
-            if self.cari_registrasi(
-                registrasi.get_id_registrasi()
-            ) is not None:
-                print("ID registrasi sudah digunakan!")
-                return False
 
-            self.__daftar_registrasi.append(registrasi)
-            print("Registrasi berhasil ditambahkan!")
-            return True
+        # Memastikan data berupa objek Registrasi
+        if not isinstance(registrasi, Registrasi):
+            print("Data harus berupa objek Registrasi!")
+            return False
 
-        print("Data harus berupa objek Registrasi!")
-        return False
+        # Memeriksa ID registrasi yang sama
+        if self.cari_registrasi(
+            registrasi.id_registrasi
+        ) is not None:
+            print("ID registrasi sudah digunakan!")
+            return False
+
+        # Menyimpan data
+        self.__daftar_registrasi.append(registrasi)
+
+        print("Registrasi berhasil ditambahkan!")
+        return True
 
     # Mencari registrasi berdasarkan ID
     def cari_registrasi(self, id_registrasi):
+
         for registrasi in self.__daftar_registrasi:
-            if registrasi.get_id_registrasi() == id_registrasi:
+
+            if registrasi.id_registrasi == id_registrasi:
                 return registrasi
 
         return None
 
     # Menghapus data registrasi
     def hapus_registrasi(self, id_registrasi):
+
         registrasi = self.cari_registrasi(id_registrasi)
 
         if registrasi is not None:
+
             self.__daftar_registrasi.remove(registrasi)
+
             print("Registrasi berhasil dihapus!")
             return True
 
@@ -44,6 +54,7 @@ class KoleksiRegistrasi:
 
     # Menampilkan seluruh data registrasi
     def tampilkan_semua(self):
+
         if not self.__daftar_registrasi:
             print("Belum ada data registrasi.")
             return
@@ -51,6 +62,7 @@ class KoleksiRegistrasi:
         print("\n=== DAFTAR REGISTRASI PESERTA ===")
 
         for registrasi in self.__daftar_registrasi:
+
             print("------------------------------")
             print(registrasi.tampilkan_info())
 
